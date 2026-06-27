@@ -1,0 +1,90 @@
+# Student Management Program
+
+students = []
+
+def add_student():
+    name = input("Enter student name: ")
+    age = int(input("Enter student age: "))
+    course = input("Enter course name: ")
+
+    student = {
+        "name": name,
+        "age": age,
+        "course": course
+    }
+
+    students.append(student)
+    print("Student added successfully!")
+
+
+def show_students():
+    if len(students) == 0:
+        print("No students found")
+    else:
+        print("\nStudent List:")
+        for i, student in enumerate(students):
+            print("----------------")
+            print("Student No:", i + 1)
+            print("Name:", student["name"])
+            print("Age:", student["age"])
+            print("Course:", student["course"])
+
+
+def search_student():
+    search = input("Enter name to search: ")
+
+    found = False
+
+    for student in students:
+        if student["name"].lower() == search.lower():
+            print("Student Found")
+            print("Name:", student["name"])
+            print("Age:", student["age"])
+            print("Course:", student["course"])
+            found = True
+
+    if found == False:
+        print("Student not found")
+
+
+def delete_student():
+    name = input("Enter student name to delete: ")
+
+    for student in students:
+        if student["name"].lower() == name.lower():
+            students.remove(student)
+            print("Student deleted")
+            return
+
+    print("Student not found")
+
+
+while True:
+
+    print("\n===== Student Management System =====")
+    print("1. Add Student")
+    print("2. Show Students")
+    print("3. Search Student")
+    print("4. Delete Student")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_student()
+
+    elif choice == "2":
+        show_students()
+
+    elif choice == "3":
+        search_student()
+
+    elif choice == "4":
+        delete_student()
+
+    elif choice == "5":
+        print("Program closed")
+        break
+
+    else:
+        print("Invalid choice")
